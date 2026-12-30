@@ -1,0 +1,13 @@
+{
+  "target": "work/record-slug.md",
+  "record_title": "Record title",
+  "owner": "Accountable role",
+  "date": "YYYY-MM-DD",
+  "source": "unique-source-slug",
+  "title": "Source title",
+  "note": "Short attributed source summary.",
+  "state": "What is known, what remains open and who acts next.",
+  "history": "What changed and why.",
+  "status": "active",
+  "review": "YYYY-MM-DD"
+}

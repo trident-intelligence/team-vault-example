@@ -1,0 +1,7 @@
+# Guided example setup
+
+1. Verify that home.md and the sample work pages exist. Explain the reference date, 30 December 2026. Check for Python 3.10+ and whether this is a Git clone. A folder without Git is fine for local exercises. With no Python, offer START.html and the Markdown exercise. Never install tools or connect accounts automatically.
+2. Ask which role to use, whether to lead with actions or context, and whether to suggest updates after relevant work. Offer the delivery lead, onboarding lead, support lead or team lead. Start with all three projects and both feeds unless a narrower focus is requested.
+3. Show the proposed local settings using [profile](templates/profile.md) and [settings](templates/settings.json). Ask before creating or replacing me.md or .local/settings.json. Omit both to use defaults. For the delivery lead use handover, for onboarding use induction, for support use support. These filters affect the scan only. The available feeds are mail and notes. Explain that filtering will change the results of the walkthrough.
+4. Show the relevant role page or all three for a team lead. Provide a briefing with source links, an unresolved question and the next action. Do not infer completion from a deadline.
+5. If a local sweep report exists, mention partial failures and pending proposals. Offer the sample sweep. No background task, global assistant setting, network connection or automatic publication is enabled.

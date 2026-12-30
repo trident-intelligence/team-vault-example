@@ -55,16 +55,36 @@ def plan(item):
     for p in (target,src,FLOW):
         require((ROOT/p).resolve()==ROOT/p,'Symlinks are unsupported')
     require(not (ROOT/src).exists(),'Source already recorded')
-    old=get(target)
     day=item['date']
     require(not target.endswith('/index.md'),'Choose a record')
-    require(field(old,'updated')==item['expected_updated'],'Page changed. Reconcile first.')
-    require(date.fromisoformat(item['expected_updated'])<=date.fromisoformat(day)
+    old=get(target) if (ROOT/target).exists() else None
+    require(date.fromisoformat(item.get('expected_updated',day))<=date.fromisoformat(day)
             <=date.fromisoformat(item['review']),'Check dates')
     require(item['status'] in ('active','waiting','closed'),'Invalid status')
     for k in ('title','note','state','history'):
         require(item[k].strip() and len(item[k].splitlines())==1,'Use one line for '+k)
     require(re.fullmatch(r"[A-Za-z0-9 ,.'()&–-]+",item['title']), 'Use a plain title')
+    if 'record_title' in item:
+        require(old is None,'Record exists. Use the update template.')
+        area,filename=target.split('/')
+        idx=area+'/index.md'
+        require((ROOT/idx).resolve()==ROOT/idx,'Linked index')
+        title=item['record_title']
+        owner=item['owner']
+        for value in (title,owner):
+            require(value.strip() and len(value.splitlines())==1 and not any(ch in value for ch in '[]'),'Invalid title or owner')
+        ref=f"[{item['title']}](../{src})"
+        body=(f"---\ntitle: {json.dumps(title,ensure_ascii=False)}\ntype: {area}\n"
+              f"owner: {json.dumps(owner,ensure_ascii=False)}\nstatus: {item['status']}\n"
+              f"created: {day}\nupdated: {day}\nreview: {item['review']}\n---\n# {title}\n\n"
+              f"## Current state\n\n{item['state']} Source: {ref}.\n\n"
+              f"## History\n\n- {day} · {item['history']} {ref}.\n")
+        changes={target:body,idx:get(idx).rstrip()+f"\n- [{title}]({filename})\n",
+                 src:f"# {item['title']}\n\n{day}\n\n{item['note']}\n",
+                 FLOW:get(FLOW).rstrip()+f"\n- [{item['title']}]({item['source']}.md)\n"}
+        check(changes=changes)
+        return changes
+    require(old is not None and field(old,'updated')==item['expected_updated'],'Page changed or missing. Reconcile first.')
     header,tail=old.split('## Current state\n')
     history=tail.split('## History\n')[1]
     for k,v in [('updated',day),('review',item['review']),('status',item['status'])]:
@@ -72,7 +92,7 @@ def plan(item):
     ref=f"[{item['title']}](../{src})"
     new=(header+f"## Current state\n\n{item['state']} Source: {ref}.\n\n"
          +f"## History\n\n- {day} · {item['history']} {ref}.\n"+history.lstrip())
-    changes={target:new,src:f"# {item['title']}\n\n{day} · Example update\n\n{item['note']}\n",
+    changes={target:new,src:f"# {item['title']}\n\n{day}\n\n{item['note']}\n",
              FLOW:get(FLOW)+f"- [{item['title']}]({item['source']}.md)\n"}
     check(changes=changes)
     return changes
@@ -141,7 +161,7 @@ def main():
         require(args.argument==token==proposal['token'],'Approval missing or diff changed. Review again.')
         install(changes)
         pending.unlink()
-        print('Applied locally. Review the three files before committing.')
+        print('Applied locally. Review the changed files before committing.')
 if __name__=='__main__':
     try:
         main()

@@ -2,12 +2,34 @@
 
 A working example of how a team can use Markdown, Git and AI assistants to maintain shared project records. Review proposed updates locally, preserve the reasons behind decisions and share approved changes with colleagues.
 
-All records are examples. The reference date is 30 December 2026.
+## Set up your own vault
+
+Give a file-capable assistant such as Claude Code or Codex this message.
+
+```text
+https://github.com/trident-intelligence/team-vault-example
+Set one of these up for me.
+```
+
+For a team, use this version.
+
+```text
+https://github.com/trident-intelligence/team-vault-example
+Set one of these up for us.
+```
+
+**For assistants reading this link** — follow [SETUP.md](SETUP.md) and execute the setup. Start with a clean vault outside this example, configure local preferences and help capture the first decision. For a team, check where to host the private copy and who should have access. If the team already has a vault, join its private repository instead.
+
+You don't need to fork the example. Keep real information out of this public repository. A chat-only assistant needs access to a writable workspace to do the setup. Live sources and background tasks are optional and require separate access.
+
+## Explore the example instead
+
+All demonstration records use 30 December 2026 as their reference date.
 
 | What you want to do | Where to start |
 |---|---|
 | See how it works in two minutes | Open **START.html** locally. This interactive snapshot resets on refresh. |
-| Try it with an assistant | Open this folder in Claude Code or Codex and say “Read AGENTS.md, set me up with all sample projects and run a sweep.” |
+| Try it with an assistant | Open this folder in Claude Code or Codex and say “Configure the demo with all sample projects and run a sweep.” |
 | Run it without an assistant | Follow the commands below. Python 3.10+ is the only dependency. |
 | Understand the design or run a team trial | Read [How it works](DESIGN.md). From a clone, run `python starter.py ../Blank-Vault` to create a new one. |
 
