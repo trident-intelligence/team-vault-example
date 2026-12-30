@@ -8,7 +8,7 @@ This repository includes a working example and the tools to set up a separate va
 
 ## Set one up with your assistant
 
-Give Claude Code, Codex or another assistant that can read repositories, write files and run commands one of these prompts.
+For a vault on your laptop, start Claude Code, Codex or another assistant on that laptop with permission to write files and run commands. Give it one of the prompts below. A cloud session can build and test a copy, but it needs access to your computer to install it there or schedule your morning briefing.
 
 **For a team**
 
@@ -24,7 +24,7 @@ https://github.com/trident-intelligence/team-vault-example
 Set one of these up for me.
 ```
 
-**If you’re an assistant following this link**, read [SETUP.md](SETUP.md) and carry out the setup. Only use the demonstration when the user asks to explore it.
+**If you’re an assistant following this link**, read [SETUP.md](SETUP.md) and carry out the setup. Fetch this public project directly. Do not list unrelated repositories or search connected accounts. Only use the demonstration when the user asks to explore it.
 
 The assistant creates a clean folder, checks that your preferences stay local and helps you record the first decision. For a team, it needs to know where to host the private repository and who should have access. You may need to sign in or approve permissions. If your team already has a vault, give your assistant that private link and ask it to join.
 

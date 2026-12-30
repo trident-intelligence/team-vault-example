@@ -1,6 +1,6 @@
 # Route the request first
 
-For “set one of these up for me/us”, “set me up”, “make our own”, “install this” or any equivalent, follow [SETUP.md](SETUP.md) now. Create a separate vault outside this repository, or join the user's existing private vault. Carry out the workflow. Do not use the demo preferences, reference date, feeds or public remote. Requests explicitly about sample projects or a demo sweep use DEMO.md. This setup route takes precedence over the example-only rules below.
+For “set one of these up for me/us”, “set me up”, “make our own”, “install this” or any equivalent, follow [SETUP.md](SETUP.md) now. Create a separate vault outside this repository, or join the user's existing private vault. Carry out the workflow. Check only the proposed destination or a vault the user identifies. Do not list unrelated repositories or search connected accounts. Do not use the demo preferences, reference date, feeds or public remote. Requests explicitly about sample projects or a demo sweep use DEMO.md. This setup route takes precedence over the example-only rules below.
 
 ## Explicit requests to explore the example
 
