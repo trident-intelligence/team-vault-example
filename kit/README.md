@@ -2,6 +2,7 @@
 
 Open this folder in your assistant and say **“Set me up”**. If you have joined a team, your assistant will use this copy and create your local preferences here.
 
+- Ask “Populate this vault from existing work” to [scan approved sources](INITIAL-SCAN.md) and review the first records.
 - `home.md` lists the shared records. Ask “What needs my attention?” or “What has changed since my last briefing?”
 - Give the assistant approved notes and ask “What should we record?” It will preview the changes before applying them. Ask “Run a sweep” to check notes in your local inbox.
 - Your profile lives in me.md. Private working files live in .local/. Both stay outside Git. Your device and any connected assistant still need appropriate protections.

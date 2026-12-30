@@ -33,7 +33,7 @@ def create(folder):
 YYYY-MM-DD · Responsible role · Approved reference
 
 Short summary of what was agreed, what remains uncertain and why.""")
-    for name in ('AGENTS.md','README.md','SETUP.md','manage.py','briefing.py','AUTOMATIONS.md','routine.py','GOVERNANCE.md'):
+    for name in ('AGENTS.md','README.md','SETUP.md','manage.py','briefing.py','AUTOMATIONS.md','routine.py','GOVERNANCE.md','coverage_log.py','INITIAL-SCAN.md'):
         put(name,get('kit/'+name))
     put('templates/new.json',get('kit/new.json'))
 if __name__=='__main__':

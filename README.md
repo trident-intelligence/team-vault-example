@@ -6,6 +6,12 @@ Those records are our **team vault**. As we work, our AI assistants help us keep
 
 This is a working example from Trident Intelligent Solutions. You can explore it with sample data or ask your assistant to create a separate vault for you.
 
+## How we populated the vault
+
+I connected Claude to our email, Teams and SharePoint and asked it to do an initial scan. That gave us a starting point from work we’d already done. The regular sweeps then help us keep it up to date.
+
+During setup, your assistant can [run an initial scan](kit/INITIAL-SCAN.md) using the sources you approve. Choose a project and a date range. It checks the evidence across those sources, drafts linked records and flags gaps or conflicting accounts for review. You can also start with selected notes or an empty vault. Live searches require an assistant with access to the relevant services.
+
 ## Set one up
 
 On the computer where you want the vault, give Claude Code, Codex or another assistant that can read repositories, write files and run commands these two lines.
@@ -63,7 +69,7 @@ Each answer draws on the same [handover record](work/handover.md) after the [sam
 
 ## How to start with existing work
 
-Choose a question colleagues keep asking. Give the assistant a recent approved source. Check its draft, including anything it has left out. Share the decision privately and have a colleague answer the original question from their own copy. Repeat after a change. Only then add more sources.
+Choose a question colleagues keep asking. Ask the assistant to answer it from your initial scan or a recent approved note. Check its draft, including anything it has left out. Share the decision privately and have a colleague answer the original question from their own copy. Repeat after a change. Only then add more sources.
 
 The shared records are linked Markdown files. You can read them directly, open them in Obsidian or use another assistant. A personal profile controls what gets highlighted. Everyone with repository access can read its history. Use separate repositories for separate audiences. Check AI processing arrangements before using real information.
 

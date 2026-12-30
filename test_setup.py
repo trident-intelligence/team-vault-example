@@ -222,3 +222,33 @@ class Setup(unittest.TestCase):
         self.assertIn('FAILED',(self.root/'.local/briefing.html').read_text())
         self.py('vault.py','decline','decision')
         self.py('routine.py')
+
+    def test_initial_scan_coverage(self):
+        self.start()
+        self.assertTrue((self.root/'INITIAL-SCAN.md').exists())
+        tool='coverage_log.py'
+        a,b,c='2026-12-01T00:00Z','2026-12-15T00:00Z','2026-12-30T00:00Z'
+        self.py(tool,'start',a,b,'mail','chat','documents')
+        self.py(tool,'mark','mail','complete','18')
+        self.py(tool,'mark','chat','partial','7')
+        self.py(tool,'mark','documents','blocked','0')
+        self.assertEqual(self.py(tool,'status').count('checkpoint none'),2)
+        self.py(tool,'start',b,c,'chat',ok=False)
+        self.py(tool,'mark','chat','complete','6',ok=False)
+        self.py(tool,'mark','chat','complete','11')
+        self.py(tool,'start',a,c,'mail',ok=False)
+        self.py(tool,'start',b,c,'mail','chat')
+        self.assertEqual(self.py(tool,'status').count('checkpoint 2026-12-15'),2)
+        self.assertEqual(self.cmd('git','status','--porcelain'),'')
+
+    def test_initial_scan_handover(self):
+        self.start()
+        item=self.draft()
+        item.update(note='Email on 15 December confirms January. Teams requests a date. [Plan](https://example.org/plan) still shows December.',
+                    state='January agreed. Exact date and access remain open.')
+        code=self.propose(item)
+        self.assertFalse((self.root/item['target']).exists())
+        self.py('vault.py','apply',code)
+        self.assertIn('January agreed.',(self.root/item['target']).read_text())
+        self.assertIn('Teams requests',(self.root/'evidence/decision.md').read_text())
+        self.assertIn('7 pages',self.py('vault.py','check'))
