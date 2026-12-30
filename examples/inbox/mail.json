@@ -1,0 +1,15 @@
+[
+  {
+    "id": "confirmation", "project": "session", "date": "2026-12-30",
+    "kind": "decision", "title": "Training date confirmed",
+    "fact": "The facilitator confirmed 8 January at 14:00 in writing.",
+    "action": "send the invitations", "due": "2027-01-04"
+  },
+  {
+    "id": "booking", "project": "induction", "date": "2026-10-08",
+    "kind": "reference", "title": "Earlier onboarding feedback"
+  },
+  {
+    "id": "personal", "kind": "private", "title": "Excluded example with no personal content"
+  }
+]

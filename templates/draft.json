@@ -1,0 +1,12 @@
+{
+  "target": "work/project-slug.md",
+  "expected_updated": "YYYY-MM-DD",
+  "date": "YYYY-MM-DD",
+  "source": "unique-source-slug",
+  "title": "Short source title",
+  "note": "Dated and attributed source summary.",
+  "state": "Complete replacement current state including retained facts and source links.",
+  "history": "One durable change and its reason.",
+  "status": "active",
+  "review": "YYYY-MM-DD"
+}

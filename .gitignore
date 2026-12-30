@@ -1,0 +1,6 @@
+.local/
+me.md
+.env*
+__pycache__/
+.obsidian/
+.DS_Store

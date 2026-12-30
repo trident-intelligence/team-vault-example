@@ -1,0 +1,13 @@
+[
+  {
+    "id": "cover-request", "project": "support", "date": "2026-12-30",
+    "kind": "request", "title": "Weekend cover requested",
+    "fact": "A request was made to start weekend cover in January."
+  },
+  {
+    "id": "checklist", "project": "induction", "date": "2026-12-29",
+    "kind": "decision", "title": "Checklist review agreed",
+    "fact": "The checklist will stay in use while the next group is assessed.",
+    "action": "report completion counts and requests for help", "due": "2027-01-15"
+  }
+]
