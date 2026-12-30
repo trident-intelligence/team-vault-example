@@ -18,4 +18,6 @@ When authorised, set origin to the verified private clone URL only if none exist
 
 ## Optional maintenance
 
+Offer a weekday laptop briefing and an optional notes sweep. Read AUTOMATIONS.md, run the chosen task once and confirm the output. Never imply scheduling is required to use the vault.
+
 Local Markdown notes in .local/inbox work immediately. For recurring checks, agree sources, permitted scope, frequency and reviewer first. Use available approved scheduling and connector tools. Limit a scheduled task to reading approved inputs and writing local proposals and reports. Save checkpoints only for successful work, surface failures and test with an approved sample. If tools or authentication are missing, leave manual capture working and identify exactly what is missing. Never claim an integration is active without a successful test.

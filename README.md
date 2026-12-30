@@ -1,26 +1,80 @@
-# Team Vault Example
+# Team Vault
 
-A working example of how a team can use Markdown, Git and AI assistants to maintain shared project records. Review proposed updates locally, preserve the reasons behind decisions and share approved changes with colleagues.
+The AI assistant you worked with yesterday may know exactly why a project has slipped. What will your colleague’s assistant tell them when they ask about it this morning?
 
-## Set up your own vault
+At Trident, we use our AI assistants to help maintain a shared collection of notes about our clients, projects and working practices. We call it the team vault. Each person can ask their own assistant what’s changed, what we’ve agreed and where to find the evidence. When the answer changes, the person who learns about it can update the record for everyone else.
 
-Give a file-capable assistant such as Claude Code or Codex this message.
+This repository includes a working example and the tools to set up a separate vault of your own.
 
-```text
-https://github.com/trident-intelligence/team-vault-example
-Set one of these up for me.
-```
+## Set one up with your assistant
 
-For a team, use this version.
+Give Claude Code, Codex or another assistant that can read repositories, write files and run commands one of these prompts.
+
+**For a team**
 
 ```text
 https://github.com/trident-intelligence/team-vault-example
 Set one of these up for us.
 ```
 
-**For assistants reading this link** — follow [SETUP.md](SETUP.md) and execute the setup. Start with a clean vault outside this example, configure local preferences and help capture the first decision. For a team, check where to host the private copy and who should have access. If the team already has a vault, join its private repository instead.
+**For yourself**
 
-You don't need to fork the example. Keep real information out of this public repository. A chat-only assistant needs access to a writable workspace to do the setup. Live sources and background tasks are optional and require separate access.
+```text
+https://github.com/trident-intelligence/team-vault-example
+Set one of these up for me.
+```
+
+**If you’re an assistant following this link**, read [SETUP.md](SETUP.md) and carry out the setup. Only use the demonstration when the user asks to explore it.
+
+The assistant creates a clean folder, checks that your preferences stay local and helps you record the first decision. For a team, it needs to know where to host the private repository and who should have access. You may need to sign in or approve permissions. If your team already has a vault, give your assistant that private link and ask it to join.
+
+**Keep real work out of this public repository.** You don’t need to fork it. Your vault starts with its own history and no demonstration records.
+
+## What a working day looks like
+
+One way we use the vault at Trident is to have a daily briefing open on a laptop at the start of the day. We also run scheduled checks, or sweeps, to catch information that would otherwise stay in individual inboxes and conversations. Each person chooses which sources to include and how often to check them.
+
+| When | What you can ask your assistant | Why it helps |
+|---|---|---|
+| Starting the day | “Show me what’s waiting on someone else, what needs reviewing and what changed while I was away.” | You can pick up a colleague’s update before you start chasing something they’ve already resolved. |
+| Preparing for a meeting | “What did we promise last time, what’s happened since and which questions are still open? Link me to the decisions.” | You can check an important commitment against the original evidence before repeating it to a client. |
+| After a call | “Compare these notes with the project record. Show me what you’d change and why.” | You review a short set of changes while the conversation is fresh. |
+| Handing over a project | “Why did testing move to January? Has the client actually confirmed access?” | The next person can distinguish a revised plan from a resolved issue. |
+| Onboarding a colleague | “Where do I start with this project, who owns the next action and what should I read first?” | A new starter can follow the same records the team uses, even if they missed the original meetings. |
+
+## Automations you can run
+
+### A briefing that opens on your laptop
+
+> Open my vault briefing when I sign in each weekday. Show me a preview now and check that the schedule works.
+
+The generated vault includes `briefing.py`. It builds a local browser page showing reviews due, waiting and active work, recent Git changes and counts of unprocessed notes and pending drafts. It runs without a model or an internet connection. The report uses the files on your computer. For team updates, ask your assistant to refresh the private copy first and flag any sync failure.
+
+Your assistant can schedule the briefing on a laptop it can access. For a tailored narrative or today’s meetings, ask it to use your profile and an approved calendar connection. The offline page alone cannot see your calendar.
+
+### Sweeps that keep the shared record current
+
+> Every weekday afternoon, check my approved project notes for new decisions, changed deadlines and commitments. Show me what the vault is missing. Leave the proposed edits for me to review.
+
+At Trident, sweeps can check Outlook, calendars, Teams, meeting transcripts, GitHub and local notes. A sweep compares new information with what’s already recorded. It explains what should change and why. You can accept one proposal and leave the others pending. The report shows which sources failed, so you can tell a missed check from a quiet day.
+
+Your new vault includes a local inbox and a tracker for new or changed Markdown notes. Your assistant interprets the text and prepares the edits. Running this unattended needs a scheduled assistant and the appropriate permissions. Connecting mail, chat or other systems is optional. The starter does not automatically access your accounts.
+
+### Other useful routines
+
+- **Monday review** — flag records past their review dates and prepare a list of questions for the people responsible.
+- **Before a client call** — prepare a briefing from the client’s projects and recent decisions. A calendar trigger requires calendar access.
+- **Returning from leave** — summarise changes since your last acknowledged briefing and link to the affected records.
+
+See [automation instructions and example prompts](kit/AUTOMATIONS.md) for setup, testing and limitations. No jobs run in the background until you configure them.
+
+## How it works
+
+The vault is a collection of linked Markdown files. Each work page starts with the current position, followed by dated history and links to supporting evidence. Git records edits. A private repository lets other team members retrieve approved changes. You can read the files directly or use a different assistant without migrating the records.
+
+Your briefing, preferences, incoming notes and draft changes stay outside Git. Everyone with access to a repository can read its shared contents and history. Use separate access-controlled repositories for different audiences. Check what your assistant sends to its provider before connecting real sources.
+
+[How the example works](DESIGN.md) · [Assistant setup](SETUP.md) · [Explore the example](#explore-the-example-instead)
 
 ## Explore the example instead
 

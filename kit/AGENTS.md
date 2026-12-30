@@ -17,3 +17,7 @@ For approved changes check the record, evidence, links and history with `python 
 ## Run a sweep
 
 Run `python manage.py inbox` and inspect only the listed new or changed local notes. Check any other sources only if explicitly configured and authorised. Compare each note with the records. Exclude private content. Reconcile conflicts and list proposals separately. Follow the capture workflow one at a time. Do not publish during a scan. Run `python manage.py processed NAME FINGERPRINT` with the exact values from the scan only after the associated change was applied, declined or verified as already recorded. Leave unresolved and failed items outstanding. Report skipped items, coverage gaps and review dates. The local scanner detects changes, while the assistant interprets the notes.
+
+## Recurring tasks
+
+For a daily briefing, meeting preparation, change digest, scheduled sweep or review reminders, follow AUTOMATIONS.md. Offer a local briefing first. Keep private drafts out of it. Schedule only the requested tasks on the intended device, run a test and report the verified trigger, scope, local output path and how to turn it off.

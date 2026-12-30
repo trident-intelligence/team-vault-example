@@ -30,7 +30,7 @@ def onboard():
             f.write(v.get('templates/profile.md'))
     print('Local profile ready')
 
-def inbox(name=None,fingerprint=None):
+def inbox(name=None,fingerprint=None,quiet=False):
     root=local()
     state=root/'processed.json'
     v.require(not state.is_symlink(),'Linked checkpoint')
@@ -42,7 +42,8 @@ def inbox(name=None,fingerprint=None):
         if seen.get(p.name)!=code:
             pending[p.name]=code
     if name is None:
-        print(json.dumps(pending,indent=2))
+        if not quiet:
+            print(json.dumps(pending,indent=2))
         return pending
     v.require(name in pending and pending[name]==fingerprint,'Note changed or already processed')
     seen[name]=fingerprint
@@ -74,11 +75,15 @@ def main():
         if a.action=='seen':
             v.save(marker,git('rev-parse','HEAD'))
         else:
-            prior=v.get(marker).strip() if marker.exists() else ''
-            if prior:
-                v.require(v.re.fullmatch('[0-9a-f]{40,64}',prior),'Invalid marker')
-            print(git('log','--oneline','--name-only',prior+'..HEAD' if prior else 'HEAD','--',
-                      'work','roles','guides','evidence') or 'No committed record changes')
+            print(digest())
+
+def digest():
+    marker=local()/'last-read'
+    prior=v.get(marker).strip() if marker.exists() else ''
+    if prior:
+        v.require(v.re.fullmatch('[0-9a-f]{40,64}',prior),'Invalid marker')
+    return (git('log','--oneline','--name-only',prior+'..HEAD' if prior else 'HEAD','--',
+              'work','roles','guides','evidence') or 'No committed record changes')
 if __name__=='__main__':
     try:
         main()

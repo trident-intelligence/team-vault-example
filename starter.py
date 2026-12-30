@@ -27,13 +27,13 @@ def create(folder):
 - Role and focus: all shared work until specified
 - Preferred briefing format: actions first, with evidence links
 - When to suggest updates: after related work, always ask before applying
-- Which records to check regularly""")
+- Which records to check regularly: due and overdue records""")
     put('templates/source.md',"""# Source title
 
 YYYY-MM-DD · Responsible role · Approved reference
 
 Short summary of what was agreed, what remains uncertain and why.""")
-    for name in ('AGENTS.md','README.md','SETUP.md','manage.py'):
+    for name in ('AGENTS.md','README.md','SETUP.md','manage.py','briefing.py','AUTOMATIONS.md'):
         put(name,get('kit/'+name))
     put('templates/new.json',get('kit/new.json'))
 if __name__=='__main__':

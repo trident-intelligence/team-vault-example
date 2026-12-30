@@ -102,3 +102,31 @@ class Setup(unittest.TestCase):
         (self.root/'work/index.md').write_text('# Updated work index')
         self.py('vault.py','apply',code,ok=False)
         self.assertFalse((self.root/'work/rollout.md').exists())
+
+    def test_briefing_local_and_private(self):
+        self.start()
+        (self.root/'.local/inbox/new.md').write_text('Unpublished source text')
+        data=self.draft()
+        data['state']='Waiting for review <example>.'
+        code=self.propose(data)
+        self.py('briefing.py')
+        report=self.root/'.local/briefing.html'
+        text=report.read_text(encoding='utf-8')
+        self.assertIn('Pending draft: yes',text)
+        self.assertIn('Notes awaiting review: 1',text)
+        self.assertNotIn('Unpublished source text',text)
+        self.assertNotIn('Rollout',text)
+        self.assertEqual(self.cmd('git','status','--porcelain'),'')
+        self.py('vault.py','apply',code)
+        self.py('briefing.py')
+        text=report.read_text(encoding='utf-8')
+        self.assertIn('Rollout',text)
+        self.assertIn('&lt;example&gt;',text)
+        self.assertIn('Pending draft: no',text)
+        self.assertFalse((self.root/'.local/last-read').exists())
+
+    def test_briefing_offline(self):
+        self.start('--local-only')
+        self.py('briefing.py')
+        text=(self.root/'.local/briefing.html').read_text(encoding='utf-8')
+        self.assertIn('Local folder without Git history',text)

@@ -7,6 +7,8 @@ Open this folder in your assistant and say **“Set me up”**. If you have join
 - Your profile lives in me.md. Private working files live in .local/. Both stay outside Git. Your device and any connected assistant still need appropriate protections.
 - Everyone with a copy can read its full history. Only record information suitable for the entire audience.
 
+Ask for a [daily briefing, sweep or review reminders](AUTOMATIONS.md). Run `python briefing.py --open` to see a local briefing now.
+
 ## Manual fallback
 
 Use Python 3.10 or later from this folder. Run `python manage.py onboard` on a new copy, then `python manage.py status` to check the records, local settings and Git status. Use `python manage.py digest` to see changes and `python manage.py seen` after reading them.

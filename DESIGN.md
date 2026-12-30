@@ -36,7 +36,7 @@ For a shared remote, create an empty private repository under the team's account
 
 ```sh
 git init -b main
-git add README.md AGENTS.md CLAUDE.md SETUP.md .gitignore home.md work evidence guides roles templates vault.py manage.py
+git add README.md AGENTS.md CLAUDE.md SETUP.md .gitignore home.md work evidence guides roles templates vault.py manage.py briefing.py AUTOMATIONS.md
 git diff --cached
 git commit -m "Start the team vault"
 git remote add origin YOUR_PRIVATE_REPOSITORY_URL

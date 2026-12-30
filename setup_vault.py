@@ -28,7 +28,7 @@ def create(dest, use_git=True):
         run(root,sys.executable,'vault.py','check')
         if use_git:
             run(root,'git','add','--','.gitignore','AGENTS.md','CLAUDE.md','README.md','SETUP.md',
-                'manage.py','vault.py','home.md','evidence','roles','guides','work','templates')
+                'briefing.py','AUTOMATIONS.md','manage.py','vault.py','home.md','evidence','roles','guides','work','templates')
             # A local-only identity for the generated baseline, never a user setting.
             run(root,'git','-c','user.name=Vault Setup','-c','user.email=setup@example.invalid',
                 'commit','-qm','Initialise clean vault')
