@@ -11,6 +11,6 @@ This worked example uses sample records dated 30 December 2026. Each current ans
 
 ## Try three questions
 
-- [Can the training invitations go out?](work/session.md) Compare the [original plan](evidence/plan.md) with the [date change](evidence/change.md).
+- [What is holding up client testing?](work/handover.md) Compare the [original plan](evidence/plan.md) with the [client review](evidence/change.md).
 - [Did the checklist save time?](work/induction.md) Look for evidence of what was measured.
 - [Was weekend cover approved?](work/support.md) Identify the difference between a suggestion and a decision.

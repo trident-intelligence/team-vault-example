@@ -1,5 +1,5 @@
 # Example roles
 
 - [Onboarding lead](induction.md)
-- [Coordinator](session.md)
+- [Delivery lead](handover.md)
 - [Support lead](support.md)

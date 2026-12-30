@@ -1,4 +1,4 @@
 {
-  "projects": ["session", "induction", "support"],
+  "projects": ["handover", "induction", "support"],
   "feeds": ["mail", "notes"]
 }

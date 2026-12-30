@@ -2,9 +2,9 @@
 
 - [Example onboarding feedback](booking.md)
 - [Example project brief](brief.md)
-- [Example date change](change.md)
+- [Client review](change.md)
 - [Example checklist results](induction.md)
-- [Example provisional date](plan.md)
+- [Initial testing plan](plan.md)
 - [Example support baseline](queue.md)
 - [Example service review](results.md)
 - [Example handover notes](review.md)

@@ -1,5 +1,5 @@
 import sweep
-"""Render the initial sample into a standalone training copy."""
+"""Render the initial sample into a standalone demo."""
 import html,json,posixpath,re
 from vault import ROOT, get, check, plan, AREAS
 def render(path,body):
@@ -55,16 +55,16 @@ function list(){
  box.append(a)}
  if(!box.children.length)box.textContent='No matching records.'
 }
-function advance(n){stage=n;docs=n===3?{...original,...changes}:{...original};go(n?'work/session.md':'home.md')}
+function advance(n){stage=n;docs=n===3?{...original,...changes}:{...original};go(n?'work/handover.md':'home.md')}
 function draw(){
  const key=location.hash.slice(1),p=Object.hasOwn(docs,key)?key:'home.md';
  el('record').innerHTML='<span class=label>Example · '+p+'</span>'+docs[p];list();
  el('step').innerHTML=[
- '<small>01 / Find the decision</small><p>Can the coordinator send training invitations today? Find the decision and its source.</p><button onclick="advance(1)">Open the work record →</button>',
- '<small>02 / Check the evidence</small><p>The current record says to wait. The example sweep checks two local feeds for new decisions. Nothing changes until you approve an update.</p><button onclick="advance(2)">Run sample sweep →</button>',
- '<small>03 / Review the sweep</small><p>Two proposals from five sample items. Only the training update is selected.</p><details><summary>What happened to the other four?</summary><ul><li>Checklist review · separate proposal, still pending.</li><li>Weekend cover · request only. Ask for a decision.</li><li>Onboarding feedback · already recorded.</li><li>Private item · excluded.</li></ul></details><p><b>New evidence</b><br>'+note+'</p><details open><summary>Proposed project record</summary>'+changes['work/session.md']+'</details><details><summary>Source note and revised index</summary>'+changes['evidence/confirmation.md']+changes['evidence/index.md']+'</details><button onclick="advance(3)">Approve training update</button><button onclick="advance(4)">Decline update</button>',
- '<small>04 / Decision updated</small><p>The coordinator can now send invitations. We still have no evidence that anyone has sent them. The checklist proposal remains pending.</p><button onclick="advance(0)">Reset example</button>',
- '<small>04 / Update declined</small><p>The shared record stays unchanged. The date is still provisional in the vault. Try the other outcome or reset the example.</p><button onclick="advance(2)">Review again</button><button onclick="advance(0)">Reset example</button>'
+ '<small>01 / Find the decision</small><p>What is holding up client testing? Check the latest project handover.</p><button onclick="advance(1)">Open the work record →</button>',
+ '<small>02 / Check the evidence</small><p>The team is waiting for the client to confirm access. The example sweep checks two local feeds for new decisions. Nothing changes until you approve an update.</p><button onclick="advance(2)">Run sample sweep →</button>',
+ '<small>03 / Review the sweep</small><p>Two proposals from five sample items. Only the handover update is selected.</p><details><summary>What happened to the other four?</summary><ul><li>Checklist review · separate proposal, still pending.</li><li>Weekend cover · request only. Ask for a decision.</li><li>Onboarding feedback · already recorded.</li><li>Private item · excluded.</li></ul></details><p><b>New evidence</b><br>'+note+'</p><details open><summary>Proposed project record</summary>'+changes['work/handover.md']+'</details><details><summary>Source note and revised index</summary>'+changes['evidence/confirmation.md']+changes['evidence/index.md']+'</details><button onclick="advance(3)">Approve handover update</button><button onclick="advance(4)">Decline update</button>',
+ '<small>04 / Decision updated</small><p>Access is confirmed. The delivery lead still needs to agree a testing date with the client. The checklist proposal remains pending.</p><button onclick="advance(0)">Reset example</button>',
+ '<small>04 / Update declined</small><p>The shared record stays unchanged. Access is still marked as unconfirmed. Try the other outcome or reset the example.</p><button onclick="advance(2)">Review again</button><button onclick="advance(0)">Reset example</button>'
  ][stage]
  if(stage===2){ /* The preview is not yet published. */
    for(const link of el('step').querySelectorAll('a[href="#evidence/confirmation.md"]'))link.replaceWith(link.textContent)

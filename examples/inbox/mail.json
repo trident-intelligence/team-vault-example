@@ -1,9 +1,9 @@
 [
   {
-    "id": "confirmation", "project": "session", "date": "2026-12-30",
-    "kind": "decision", "title": "Training date confirmed",
-    "fact": "The facilitator confirmed 8 January at 14:00 in writing.",
-    "action": "send the invitations", "due": "2027-01-04"
+    "id": "confirmation", "project": "handover", "date": "2026-12-30",
+    "kind": "decision", "title": "Test environment access confirmed",
+    "fact": "Development is complete and the client confirmed access to the test environment. Testing remains planned for January with no specific date agreed.",
+    "action": "agree a testing date with the client", "due": "2027-01-04"
   },
   {
     "id": "booking", "project": "induction", "date": "2026-10-08",

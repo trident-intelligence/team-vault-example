@@ -1,5 +1,5 @@
 # Example projects
 
 - [Onboarding trial](induction.md)
-- [Training session](session.md)
+- [Project handover](handover.md)
 - [Support response times](support.md)

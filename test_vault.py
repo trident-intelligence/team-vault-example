@@ -24,12 +24,12 @@ class Example(unittest.TestCase):
         changes,_,token=vault.preview(self.item)
         self.assertEqual(len(changes),3)
         self.assertFalse((vault.ROOT/'evidence/confirmation.md').exists())
-        p='work/session.md'
+        p='work/handover.md'
         vault.save(p,vault.get(p)+'\nExtra context\n')
         self.assertNotEqual(token,vault.preview(self.item)[2])
         for path,data in changes.items():
             vault.save(path,data)
-        self.assertIn('2026-12-02',vault.get(p))
+        self.assertIn('2026-12-15',vault.get(p))
         with self.assertRaises(ValueError):
             vault.plan(self.item)
     def test_path(self):

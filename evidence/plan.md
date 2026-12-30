@@ -1,5 +1,5 @@
-# Example provisional date
+# Initial testing plan
 
 2026-10-22 · Example source note
 
-The coordinator proposed 11 December for a training session. Invitations must wait until the facilitator confirms availability in writing.
+The delivery team is aiming for client testing in December. The client must first confirm access to the test environment.

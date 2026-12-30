@@ -1,6 +1,6 @@
 # Team Vault Example
 
-**Can we send the training invitations today?** Try the question twice, once before a new message is reviewed and once afterwards. The answer should change. The evidence for the earlier decision should still be there.
+A working example of how a team can use Markdown, Git and AI assistants to maintain shared project records. Review proposed updates locally, preserve the reasons behind decisions and share approved changes with colleagues.
 
 All records are examples. The reference date is 30 December 2026.
 
@@ -24,7 +24,7 @@ Use sample information only in this public example. For team use, generate a sep
 
 Start from a fresh clone of this repository. Run commands from the folder containing this README. Substitute `py` on Windows or `python3` on macOS and Linux if necessary. Use the same interpreter for the approval command.
 
-1. Read the [training record](work/session.md) and [date change](evidence/change.md). The previous date fell through and the replacement is provisional.
+1. Open the [project handover](work/handover.md) and [client review](evidence/change.md). Development is complete. Testing has moved to January, but the client has yet to confirm access to the test environment.
 2. Check which records need attention, then inspect the local sample feeds.
 
 ```sh
@@ -37,14 +37,14 @@ The [handover guide](guides/handover.md) is due for review. With default setting
 
 | Item | What the sweep does | Why |
 |---|---|---|
-| Training date | Proposes a change | The facilitator confirmed the date. The next action changes. |
+| Project handover | Proposes a change | The client confirmed access. The team still needs to agree a testing date. |
 | Checklist | Proposes a separate change | A new review reopens the work. Check that prior findings survive. |
 | Weekend cover | Asks for clarification | A request alone cannot establish a decision. |
 | Earlier feedback | Skips it | Its source ID is already recorded. |
 | Private example | Excludes it | The input is marked private. No personal data is provided. |
 
 3. Compare the proposed change with the source. To accept, copy the full command printed below the diff. To reject instead, run `python sweep.py decline confirmation`. Either choice stays local.
-4. Open [the record](work/session.md) again. After acceptance, invitations can go out. Nothing says they have been sent. Check the dated history and the newly linked evidence.
+4. Open the [project handover](work/handover.md) again. The delivery lead can now agree a testing date with the client. Check that the original reason for the delay is still visible and the new source is linked.
 5. Run `python sweep.py scan` again. It should leave the second proposal pending and avoid duplicates. Use `python sweep.py list` to see remaining items. Review any further proposal separately, for example `python sweep.py review checklist`.
 
 A repeated scan reads the same local files. It does not use live accounts. To reset, extract a fresh copy. The browser walkthrough and your working files are independent.
@@ -55,13 +55,13 @@ Ask your assistant to “Review examples/notes.md and draft a change. Do not app
 
 ## Share the result with a second reader
 
-In a Git clone, after approving only the training update, inspect the three paths. A local change is invisible to other copies until you share it.
+In a Git clone, after approving only the handover update, inspect the three paths. A local change is invisible to other copies until you share it.
 
 ```sh
 git status --short
-git add work/session.md evidence/confirmation.md evidence/index.md
+git add work/handover.md evidence/confirmation.md evidence/index.md
 git diff --cached
-git commit -m "Record the agreed training date"
+git commit -m "Record confirmed access and the next testing action"
 ```
 
 To test a handover on one machine, clone the updated repository into a new directory with `git clone . ../second-reader`. Open that copy's work record and check that the private queue and preferences are absent. Review [the team setup](DESIGN.md) before configuring a shared remote.

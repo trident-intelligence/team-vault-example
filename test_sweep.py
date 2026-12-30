@@ -30,7 +30,7 @@ class Sweep(unittest.TestCase):
         return sweep.read()['queue'][key]['reviewed']
 
     def test_classify_and_repeat(self):
-        before=v.get('work/session.md')
+        before=v.get('work/handover.md')
         self.assertTrue(sweep.scan())
         first=sweep.read()
         self.assertEqual({k:e['status'] for k,e in first['queue'].items()},
@@ -39,14 +39,14 @@ class Sweep(unittest.TestCase):
         self.assertNotIn('"personal"',v.get(sweep.STATE))
         self.assertTrue(sweep.scan())
         self.assertEqual(first['queue'],sweep.read()['queue'])
-        self.assertEqual(before,v.get('work/session.md'))
+        self.assertEqual(before,v.get('work/handover.md'))
 
     def test_only_approved_and_repeat(self):
         sweep.scan()
         before=v.get('work/induction.md')
         sweep.review('confirmation','apply',self.review())
         self.assertEqual(v.get('work/induction.md'),before)
-        self.assertIn('2026-12-02',v.get('work/session.md'))
+        self.assertIn('2026-12-15',v.get('work/handover.md'))
         self.assertEqual(v.check(),22)
         self.assertTrue(sweep.scan())
         self.assertEqual(sweep.read()['queue']['confirmation']['status'],'applied')
@@ -78,7 +78,7 @@ class Sweep(unittest.TestCase):
     def test_changed_record(self):
         sweep.scan()
         code=self.review()
-        v.save('work/session.md',v.get('work/session.md')+'\nOther change\n')
+        v.save('work/handover.md',v.get('work/handover.md')+'\nOther change\n')
         with self.assertRaises(ValueError):
             sweep.review('confirmation','apply',code)
 
@@ -86,7 +86,7 @@ class Sweep(unittest.TestCase):
         sweep.scan()
         code=self.review()
         f='examples/inbox/mail.json'
-        v.save(f,v.get(f).replace('14:00','13:00'))
+        v.save(f,v.get(f).replace('January','February'))
         self.assertFalse(sweep.scan())
         with self.assertRaises(ValueError):
             sweep.review('confirmation','apply',code)
@@ -106,14 +106,14 @@ class Sweep(unittest.TestCase):
 
     def test_profile(self):
         sweep.read()
-        v.save('.local/settings.json',json.dumps({'projects':['session'],'feeds':['mail']}))
+        v.save('.local/settings.json',json.dumps({'projects':['handover'],'feeds':['mail']}))
         sweep.scan()
         self.assertEqual(list(sweep.read()['queue']),['confirmation'])
 
     def test_rollback(self):
         sweep.scan()
         code=self.review()
-        before=v.get('work/session.md')
+        before=v.get('work/handover.md')
         original=v.save
         def fail_once(path,body):
             if path==v.FLOW:
@@ -121,6 +121,6 @@ class Sweep(unittest.TestCase):
             original(path,body)
         with patch.object(v,'save',fail_once), self.assertRaises(OSError):
             sweep.review('confirmation','apply',code)
-        self.assertEqual(before,v.get('work/session.md'))
+        self.assertEqual(before,v.get('work/handover.md'))
         self.assertEqual(v.check(),21)
         self.assertFalse((self.root/'evidence/confirmation.md').exists())

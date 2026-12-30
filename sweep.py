@@ -6,7 +6,7 @@ import json, re
 import vault as v
 
 FEEDS = ('mail', 'notes')
-PROJECTS = ('session', 'support', 'induction')
+PROJECTS = ('handover', 'support', 'induction')
 STATE = '.local/sweep.json'
 ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError)
 

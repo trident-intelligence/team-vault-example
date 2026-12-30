@@ -4,9 +4,9 @@ A team member needs a short answer and a way to check it. A dated source explain
 
 ## One update, end to end
 
-1. **Find the relevant page.** Start at [home](home.md), follow the [work index](work/index.md) and read the current state. Follow dated links to verify important claims. The coordinator page points to the same record instead of maintaining a second copy.
-2. **Find what's new.** A local scan reads two sample feeds and compares event IDs with previous runs. The training message replaces a provisional date with a confirmed one. The history preserves why the first date changed.
-3. **Decide what belongs.** The example proposes the new date, action, source and review date. It holds back a request and excludes a marked private item. A reviewer checks scope, accuracy and whether any existing facts would be lost.
+1. **Find the relevant page.** Start at [home](home.md), follow the [work index](work/index.md) and read the current state. Follow dated links to verify important claims. The delivery lead page points to the same record instead of maintaining a second copy.
+2. **Find what's new.** A local scan reads two sample feeds and compares event IDs with previous runs. The client has confirmed access to the test environment. The history explains why testing moved to January.
+3. **Decide what belongs.** The example proposes the revised access status, next action, source and review date. It holds back a request and excludes a marked private item. A reviewer checks scope, accuracy and whether any existing facts would be lost.
 4. **Apply and share.** Only the selected change updates the page, adds evidence and updates its index. The next reader gets the reviewed record through Git. The private queue never needs to travel with it.
 
 ## What is doing the work?
