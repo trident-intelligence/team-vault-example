@@ -12,7 +12,7 @@ def create(folder):
         path=folder/name
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(text.strip()+'\n',encoding='utf-8')
-    for name in ('vault.py','.gitignore','CLAUDE.md','templates/record.md','templates/draft.json'):
+    for name in ('LICENSE','vault.py','.gitignore','CLAUDE.md','templates/record.md','templates/draft.json'):
         put(name,get(name))
     put('home.md',"""# Team vault
 
@@ -22,7 +22,7 @@ def create(folder):
 - [Guides](guides/index.md)""")
     for area in (*AREAS,'evidence'):
         put(area+'/index.md','# '+area.title())
-    put('templates/profile.md', """# Local preferences
+    put('templates/profile.md', """# Local preferences\n\nOwners: *\nTopics: *\nLimit: 5\n\n- Consult when relevant, confirm before publishing.\n- Refresh before reading if approved. Offer a meeting brief and a weekly review.
 
 - Role and focus: all shared work until specified
 - Preferred briefing format: actions first, with evidence links
@@ -33,10 +33,9 @@ def create(folder):
 YYYY-MM-DD · Responsible role · Approved reference
 
 Short summary of what was agreed, what remains uncertain and why.""")
-    for name in ('AGENTS.md','README.md','SETUP.md','manage.py','briefing.py','AUTOMATIONS.md'):
+    for name in ('AGENTS.md','README.md','SETUP.md','manage.py','briefing.py','AUTOMATIONS.md','routine.py','GOVERNANCE.md'):
         put(name,get('kit/'+name))
     put('templates/new.json',get('kit/new.json'))
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('destination')
-    create(parser.parse_args().destination)
+    from setup_vault import main
+    main()

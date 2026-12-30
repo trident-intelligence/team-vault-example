@@ -25,24 +25,13 @@ A team member needs a short answer and a way to check it. A dated source explain
 - `me.md` guides the assistant. `.local/settings.json` filters the two feeds and project IDs. Both are optional. Start with all projects for the walkthrough.
 - `.local/sweep.json` holds the local queue, event fingerprints and timestamped reports. A failed feed leaves other results available. Correct the input and rerun. A duplicate ID with changed content needs reconciliation. Use a new ID for a genuine correction and link back to the earlier decision.
 - A fresh review is required after an index change. If the target or source itself changed, stop and compare it with the current record. Decline the obsolete proposal and prepare a corrected draft against the latest record. Do not force the old code through.
-- `.local/pending.json` holds one separate assistant draft. Use `python vault.py review` to reopen it or `python vault.py decline` to discard it.
+- `.local/proposals/` holds assistant drafts. Use `python vault.py list`, then `python vault.py review ID` or `python vault.py decline ID`. Keep these separate from the demonstration feed queue.
 - Use a single writer. Ordinary write failures trigger an attempt to restore the three records. A crash or concurrent edit can still leave partial changes. Inspect the files and Git status before retrying. The short review code identifies a diff. It does not verify a person's identity or the truth of a statement.
 
-## Moving to a team trial
+## From demonstration to daily use
 
-Run `python starter.py ../Blank-Vault` from the example folder. Use the new folder in a **separate private repository** with a single audience. Pick one recurring question, one accountable role and a review date. Record a few approved decisions by hand. Ask a colleague to answer the question from the evidence, then amend a decision and repeat. Track missed updates, unsupported answers and time spent reviewing proposals.
+Use [one setup procedure](SETUP.md) for both personal and team use. The demonstration reads fixed sample events. A new vault uses [the local routine](kit/AUTOMATIONS.md), with one private proposal per source, a separate scan report and local checkpoints. Review again after an intervening edit. The full diff includes indexes. A changed index invalidates the previous approval even if the work page did not change.
 
-For a shared remote, create an empty private repository under the team's account. Check the membership and use only approved sample material during the trial. From a fresh copy of the starter, after reviewing its contents, run the following with the team's actual remote URL in place of the placeholder.
+At Trident our assistants navigate client, project, contact, meeting, product, bid, process and research indexes using role guides. Our private repository has Claude Code hooks for refreshing and reminding people about unpublished work. The starter uses an optional verified refresh and an explicit status check so it can also work with other assistants. Our scheduled assistant checks configured sources and drafts proposed changes. The offline starter handles structured notes directly. Free text requires interpretation.
 
-```sh
-git init -b main
-git add README.md AGENTS.md CLAUDE.md SETUP.md .gitignore home.md work evidence guides roles templates vault.py manage.py briefing.py AUTOMATIONS.md
-git diff --cached
-git commit -m "Start the team vault"
-git remote add origin YOUR_PRIVATE_REPOSITORY_URL
-git push -u origin main
-```
-
-For subsequent changes, start on an up-to-date copy with a clean working tree, run `git pull --ff-only`, and use the team's normal review and publication process. Resolve divergent history deliberately. Confirm the remote includes the change and a second reader can retrieve it.
-
-Only then consider automated capture. Keep restricted work in independently permissioned stores. Apply access checks before retrieval and before writing a summary to a wider audience. A link to a restricted source does not protect its summary. Account for history, local clones, logs, backups and deletion when setting retention policy. Avoid using a shared repository for records whose access or deletion requirements it cannot meet.
+Personalisation affects what is highlighted. It grants no permissions. Use the [deployment checklist](kit/GOVERNANCE.md) and test the same question with a second reader after one decision changes. Track missed updates, unsupported answers and review time before adding sources.

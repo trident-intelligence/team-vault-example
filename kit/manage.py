@@ -36,10 +36,12 @@ def inbox(name=None,fingerprint=None,quiet=False):
     v.require(not state.is_symlink(),'Linked checkpoint')
     seen=json.loads(v.get(state)) if state.exists() else {}
     pending={}
-    for p in sorted((root/'inbox').glob('*.md')):
+    for p in sorted((root/'inbox').iterdir()):
+        if p.suffix.lower()!='.md':
+            continue
         v.require(not p.is_symlink() and p.is_file(),'Unexpected inbox entry')
         code=hashlib.sha256(p.read_bytes()).hexdigest()
-        if seen.get(p.name)!=code:
+        if code not in seen.values() and code not in pending.values():
             pending[p.name]=code
     if name is None:
         if not quiet:
@@ -59,11 +61,17 @@ def main():
     elif a.action=='status':
         print(v.check(v.date.today()),'pages checked')
         print('Personal profile present:',(v.ROOT/'me.md').is_file())
-        print('Pending draft:',(v.ROOT/'.local/pending.json').is_file())
+        print('Pending changes:',len(v.queue()))
         if (v.ROOT/'.git').exists():
             safe_git()
             print(git('status','--short','--branch'))
             print('Remote names:',git('remote') or 'none')
+            if git('status','--porcelain'):
+                print('Review uncommitted changes before sharing.')
+            if not git('for-each-ref','--format=%(upstream:short)','refs/heads/'+git('branch','--show-current')):
+                print('No upstream. Local commits may be unshared.')
+            elif git('rev-list','--count','@{u}..HEAD')!='0':
+                print('Unpublished commits. Check the destination before pushing.')
         else:
             print('Local folder only')
     elif a.action in ('inbox','processed'):

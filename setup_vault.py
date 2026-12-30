@@ -28,7 +28,7 @@ def create(dest, use_git=True):
         run(root,sys.executable,'vault.py','check')
         if use_git:
             run(root,'git','add','--','.gitignore','AGENTS.md','CLAUDE.md','README.md','SETUP.md',
-                'briefing.py','AUTOMATIONS.md','manage.py','vault.py','home.md','evidence','roles','guides','work','templates')
+                'LICENSE','GOVERNANCE.md','routine.py','briefing.py','AUTOMATIONS.md','manage.py','vault.py','home.md','evidence','roles','guides','work','templates')
             # A local-only identity for the generated baseline, never a user setting.
             run(root,'git','-c','user.name=Vault Setup','-c','user.email=setup@example.invalid',
                 'commit','-qm','Initialise clean vault')
@@ -43,7 +43,7 @@ def create(dest, use_git=True):
     print('Created',path,'without a remote')
     return path
 
-if __name__=='__main__':
+def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination')
     parser.add_argument('--local-only',action='store_true')
@@ -52,3 +52,6 @@ if __name__=='__main__':
         create(args.destination,not args.local_only)
     except (ValueError,OSError,subprocess.CalledProcessError) as exc:
         raise SystemExit(str(exc))
+
+if __name__=='__main__':
+    main()

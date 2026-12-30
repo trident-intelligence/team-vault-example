@@ -130,3 +130,95 @@ class Setup(unittest.TestCase):
         self.py('briefing.py')
         text=(self.root/'.local/briefing.html').read_text(encoding='utf-8')
         self.assertIn('Local folder without Git history',text)
+
+    def test_queue_ownership_and_evidence(self):
+        self.start()
+        one=self.draft()
+        two=dict(one,source='guide',target='guides/other.md',record_title='Guide')
+        self.propose(dict(one,note='[Minutes](https://example.org/review)'))
+        old=self.propose(two)
+        self.assertIn('2 pending',self.py('vault.py','list'))
+        self.py('vault.py','review',ok=False)
+        self.py('vault.py','apply',self.py('vault.py','review','decision').split()[-1])
+        self.py('vault.py','apply',old,ok=False)
+        self.py('vault.py','apply',self.py('vault.py','review','guide').split()[-1])
+        del one['record_title']
+        one.update(source='transfer',owner='Engineer',expected_updated=one['date'],status='archived')
+        self.py('vault.py','apply',self.propose(one))
+        self.assertIn('owner: "Engineer"',(self.root/one['target']).read_text())
+        self.assertNotIn('rollout',self.py('vault.py','check','2027-03-01'))
+        self.py('briefing.py','--full')
+        self.assertNotIn('Rollout',(self.root/'.local/report.html').read_text())
+
+    def test_withhold(self):
+        self.start()
+        for text in ('CONFIDENTIAL-TEST','[Original](http://example.org)','[Original](https://example.org/?key=test)'):
+            self.propose(dict(self.draft(),note=text),ok=False)
+        self.assertIn('0 pending',self.py('vault.py','list'))
+
+    def test_routine_recovers(self):
+        self.start()
+        root=self.root/'.local/inbox'
+        first=root/'a.MD'
+        body='VAULT-DRAFT\n'+json.dumps(self.draft())
+        first.write_text(body)
+        (root/'copy.md').write_text(body)
+        bad=root/'other.md'
+        bad.write_text('VAULT-DRAFT\n{')
+        self.assertIn('PARTIAL',self.py('routine.py',ok=False))
+        self.assertIn('1 pending',self.py('vault.py','list'))
+        self.assertEqual(self.cmd('git','status','--porcelain'),'')
+        bad.write_text('Needs interpretation')
+        self.assertIn('OK',self.py('routine.py'))
+        self.assertIn('duplicate',(self.root/'.local/scan.json').read_text())
+        token=self.py('vault.py','review','decision').split()[-1]
+        first.write_text('New information')
+        self.py('vault.py','apply',token,ok=False)
+        self.py('vault.py','decline','decision')
+        self.py('routine.py')
+        self.assertIn('0 pending',self.py('vault.py','list'))
+        self.assertIn('a.MD',self.py('manage.py','inbox'))
+
+    def test_short_brief_and_full_report(self):
+        self.start()
+        for i in range(4):
+            data=dict(self.draft(),target=f'work/file-{i}.md',source=f'id-{i}',
+                      owner='Engineer' if i else 'Other',record_title=f'Topic {i}')
+            self.py('vault.py','apply',self.propose(data))
+        (self.root/'me.md').write_text('Owners: Engineer\nTopics: file-1, file-3\nLimit: 1\n')
+        self.py('briefing.py')
+        out=(self.root/'.local/briefing.html').read_text()
+        self.assertIn('Showing 1 of 2',out)
+        self.assertNotIn('Other ·',out)
+        self.py('briefing.py','--full')
+        self.assertIn('Showing 4 of 4',(self.root/'.local/report.html').read_text())
+
+    def test_legacy_route(self):
+        self.cmd('git','init','-q',where=self.base)
+        self.py('starter.py',str(self.root),where=HERE,ok=False)
+        self.assertFalse(self.root.exists())
+
+    def test_verified_refresh(self):
+        self.start()
+        remote=self.base/'private.git'
+        self.cmd('git','init','--bare','-b','main',str(remote))
+        self.cmd('git','remote','add','origin',str(remote))
+        self.cmd('git','push','-u','origin','main')
+        self.py('routine.py','--refresh','wrong',ok=False)
+        self.assertIn('FAILED',(self.root/'.local/run.json').read_text())
+        self.py('routine.py','--refresh',str(remote))
+        (self.root/'home.md').write_text('unsent change')
+        self.py('routine.py','--refresh',str(remote),ok=False)
+        self.assertEqual((self.root/'home.md').read_text(),'unsent change')
+
+    def test_disappearing_source(self):
+        self.start()
+        note=self.root/'.local/inbox/decision.md'
+        note.write_text('VAULT-DRAFT\n'+json.dumps(self.draft()))
+        self.py('routine.py')
+        note.unlink()
+        self.assertIn('FAILED',self.py('routine.py',ok=False))
+        self.py('vault.py','review','decision',ok=False)
+        self.assertIn('FAILED',(self.root/'.local/briefing.html').read_text())
+        self.py('vault.py','decline','decision')
+        self.py('routine.py')
